@@ -168,7 +168,7 @@ jobs:
         run: |
           echo "等待 Worker 就绪..."
           for i in 1 2 3 4 5; do
-            HTTP=$(curl -sS -o /dev/null -w "%{http_code}" "${WORKER_URL}/api/auth-check" || echo "000")
+            HTTP=$(curl -sS -o /dev/null -w "%{http_code}" "${WORKER_URL}/api/health" || echo "000")
             echo "Health check attempt $i: HTTP $HTTP"
             if [ "$HTTP" = "200" ]; then
               echo "Health check 通过"
@@ -176,12 +176,12 @@ jobs:
             fi
             sleep 5
           done
-          echo "::error::部署后健康检查失败: ${WORKER_URL}/api/auth-check"
+          echo "::error::部署后健康检查失败: ${WORKER_URL}/api/health"
           exit 1
 
       - name: Trigger bootstrap
         if: ${{ env.WORKER_URL != '' && env.BOOTSTRAP_TOKEN != '' && env.ADMIN_USERNAME != '' && env.ADMIN_PASSWORD != '' }}
         run: |
-          echo "触发 ${WORKER_URL}/api/auth-check 以初始化默认管理员（如不存在）"
-          HTTP=$(curl -sS -o /dev/null -w "%{http_code}" "${WORKER_URL}/api/auth-check" || echo "000")
+          echo "触发 ${WORKER_URL}/api/health 以初始化默认管理员（如不存在）"
+          HTTP=$(curl -sS -o /dev/null -w "%{http_code}" "${WORKER_URL}/api/health" || echo "000")
           echo "auth-check HTTP $HTTP"

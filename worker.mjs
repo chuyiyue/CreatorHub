@@ -264,6 +264,7 @@ async function handleApi(request, env) {
     return json({ ok: true });
   }
   if (p === '/api/auth-check') return requireUser() || json({ ok: true });
+  if (p === '/api/health') return json({ ok: true });
 
   if (p === '/api/register' && method === 'POST') {
     const username = String(body.username || ''); const password = String(body.password || '');
