@@ -1,4 +1,4 @@
-# 自媒体内容协作工作台 - 项目状态报告
+# CreatorHub - 项目状态报告
 
 > 生成时间：2026-07-31
 
@@ -6,8 +6,8 @@
 
 ## 一、项目概览
 
-**项目名称**：自媒体内容协作工作台 (media-collab-workbench)  
-**项目定位**：面向小型自媒体团队的内容协作管理平台  
+**项目名称**：CreatorHub (creatorhub)  
+**项目定位**：Creator business workspace，面向创作者团队的内容协作管理平台  
 **技术栈**：
 - 前端：React 19 + TypeScript + Vite + @cloudflare/kumo
 - 后端（本地）：Node.js 零依赖 + JSON 文件存储

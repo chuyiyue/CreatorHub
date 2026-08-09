@@ -13,6 +13,7 @@ import {
 } from '@phosphor-icons/react';
 import { Button } from '@cloudflare/kumo';
 import { AppProvider, useApp, type ViewId } from './app-context';
+import { brand } from './config/brand';
 import { Login } from './views/Login';
 import { Board } from './views/Board';
 import { Market } from './views/Market';
@@ -119,7 +120,7 @@ function Shell() {
   return (
     <div className="app">
       <aside className="sidebar">
-        <div className="side-brand">媒 协作台</div>
+        <div className="side-brand">{brand.name}</div>
         <nav className="nav">
           {navGroups.map((g) => (
             <div className="nav-group" key={g.label}>

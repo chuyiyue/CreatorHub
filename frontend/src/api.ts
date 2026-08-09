@@ -19,8 +19,8 @@ import type {
 } from './types';
 
 // ---------- 本地存储（登录态） ----------
-const TOKEN_KEY = 'mcw_token';
-const ME_KEY = 'mcw_me';
+const TOKEN_KEY = 'creatorhub_token';
+const ME_KEY = 'creatorhub_me';
 
 export const getStoredToken = (): string | null => {
   try {

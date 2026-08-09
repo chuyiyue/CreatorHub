@@ -1,5 +1,5 @@
 /**
- * 小型自媒体内容协作工作台 —— 后端服务（零依赖，开箱即跑）
+ * CreatorHub —— 后端服务（零依赖，开箱即跑）
  * 运行：node server.js  然后访问 http://localhost:3000
  */
 const http = require('http');
@@ -1239,7 +1239,7 @@ setInterval(purgeReadMessages, 60 * 1000);    // 每分钟检查已读超时消�
 setInterval(purgeMessageRecycle, 60 * 60 * 1000); // 每小时检查消息回收站
 const server = http.createServer((req, res) => { handle(req, res); });
 server.listen(PORT, () => {
-  console.log(`\n✅ 自媒体协作工作台已启动：http://localhost:${PORT}`);
+  console.log(`\n✅ CreatorHub 已启动：http://localhost:${PORT}`);
   console.log('   默认管理员：admin / admin123');
   console.log('   默认成员：  xiaoming / member123\n');
 });

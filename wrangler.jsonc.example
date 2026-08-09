@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "media-collab-workbench",
+  "name": "creatorhub",
   "main": "worker.mjs",
   "compatibility_date": "2026-07-28",
   "assets": {
@@ -12,7 +12,7 @@
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "media-collab-db",
+      "database_name": "creatorhub-db",
       "database_id": "__D1_DATABASE_ID__",
       "migrations_dir": "migrations"
     }
@@ -20,7 +20,7 @@
   "r2_buckets": [
     {
       "binding": "UPLOADS",
-      "bucket_name": "media-collab-uploads"
+      "bucket_name": "creatorhub-uploads"
     }
   ],
   "triggers": {

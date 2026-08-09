@@ -1,4 +1,4 @@
--- 自媒体协作工作台 · D1 数据库结构
+-- CreatorHub · D1 数据库结构
 -- 布尔字段统一用 INTEGER 0/1 存储；JSON 数组字段用 TEXT 存储（读写时 JSON 序列化/反序列化）。
 
 CREATE TABLE IF NOT EXISTS users (

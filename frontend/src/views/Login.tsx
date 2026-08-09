@@ -3,6 +3,7 @@ import type { FormEvent } from 'react';
 import { Button, Input, Tabs } from '@cloudflare/kumo';
 import { useApp } from '../app-context';
 import { authApi } from '../api';
+import { brand } from '../config/brand';
 
 export function Login() {
   const { setMe, navigate, toast, openModal } = useApp();
@@ -40,9 +41,9 @@ export function Login() {
     <div className="login-screen">
       <div className="login-card">
         <div className="brand">
-          <div className="logo">媒</div>
-          <h1>自媒体内容协作工作台</h1>
-          <p>选题进度跟踪 · 作品验收结算一体化后台</p>
+          <div className="logo">{brand.name[0]}</div>
+          <h1>{brand.name}</h1>
+          <p>{brand.description} · 选题进度跟踪 · 作品验收结算一体化后台</p>
         </div>
         <Tabs
           variant="segmented"

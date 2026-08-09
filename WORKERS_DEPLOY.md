@@ -5,7 +5,7 @@
 架构分工：
 
 - **Static Assets**：托管 `frontend/dist/`（React 19 + Vite + @cloudflare/kumo 构建产物，SPA 模式）
-- **D1 数据库（`media-collab-db`）**：关系型 SQLite，持久化全部业务数据（用户/选题/评论/素材/消息/结算/公告/会话）。通过 `wrangler.jsonc` 的 `d1_databases` 绑定以 `env.DB` 注入 worker。
+- **D1 数据库（`creatorhub-db`）**：关系型 SQLite，持久化全部业务数据（用户/选题/评论/素材/消息/结算/公告/会话）。通过 `wrangler.jsonc` 的 `d1_databases` 绑定以 `env.DB` 注入 worker。
 - **R2 Bucket（`UPLOADS`）**：保存上传的图片与视频文件
 - **Worker 路由**：`/api/*` 和 `/uploads/*` 走 `run_worker_first`，其余路径直接返回静态资源
 
@@ -36,8 +36,8 @@
 项目根目录的 **`wrangler.jsonc` 已经就绪**。它已包含：
 
 - `assets.directory: "./frontend/dist"`，`run_worker_first: ["/api/*", "/uploads/*"]`，`not_found_handling: "single-page-application"`（本地手动部署前需先 `npm run build` 生成产物）
-- `d1_databases` 绑定 `DB` → 数据库 `media-collab-db`（`database_id` 由 CI 自动写入；本地手动部署需先用 `wrangler d1 create` 拿到的 uuid 填好）
-- `r2_buckets` 绑定 `UPLOADS` → bucket `media-collab-uploads`
+- `d1_databases` 绑定 `DB` → 数据库 `creatorhub-db`（`database_id` 由 CI 自动写入；本地手动部署需先用 `wrangler d1 create` 拿到的 uuid 填好）
+- `r2_buckets` 绑定 `UPLOADS` → bucket `creatorhub-uploads`
 - `observability.enabled: true`
 
 > 可选增强：若日后用到 Node 内置 API，可在 `wrangler.jsonc` 加 `"compatibility_flags": ["nodejs_compat"]`。当前 `worker.mjs` 只用 Web 标准 API（Web Crypto / Fetch / FormData 等），不添加也能正常运行。
@@ -47,7 +47,7 @@
 ## 三、创建 R2 存储桶
 
 ```bash
-npx wrangler r2 bucket create media-collab-uploads
+npx wrangler r2 bucket create creatorhub-uploads
 ```
 
 桶名需全局唯一；若提示冲突，修改 `wrangler.jsonc` 中 `r2_buckets[0].bucket_name` 与 `worker.mjs` 中的引用保持一致即可。
@@ -57,7 +57,7 @@ npx wrangler r2 bucket create media-collab-uploads
 ## 四、创建 D1 数据库
 
 ```bash
-npx wrangler d1 create media-collab-db
+npx wrangler d1 create creatorhub-db
 ```
 
 记下返回的 `database_id`（uuid），把它填进 `wrangler.jsonc` 的 `d1_databases[0].database_id`。
@@ -65,7 +65,7 @@ npx wrangler d1 create media-collab-db
 然后执行数据库迁移（`migrations/` 下的 SQL 会按文件名顺序执行，并由远端 `d1_migrations` 表跟踪、每个文件只执行一次）：
 
 ```bash
-npx wrangler d1 migrations apply media-collab-db --remote
+npx wrangler d1 migrations apply creatorhub-db --remote
 ```
 
 > GitHub Actions 会自动完成「创建/复用 D1 + 写入 database_id + migrations apply」，本地手动部署才需要上面两步。
@@ -118,14 +118,14 @@ npm run build          # 构建前端 → frontend/dist
 npx wrangler deploy
 ```
 
-该命令会：编译上传 `worker.mjs`、上传 `frontend/dist/` 静态资源、绑定 D1 与 R2。部署完成后终端会给出生产域名（形如 `https://media-collab-workbench.<子域>.workers.dev`）。
+该命令会：编译上传 `worker.mjs`、上传 `frontend/dist/` 静态资源、绑定 D1 与 R2。部署完成后终端会给出生产域名（形如 `https://creatorhub.<子域>.workers.dev`）。
 
 ### 7.1 在生产环境初始化管理员
 
 用同样的方式对**生产域名**调用一次引导接口：
 
 ```bash
-curl -X POST https://media-collab-workbench.<子域>.workers.dev/api/bootstrap \
+curl -X POST https://creatorhub.<子域>.workers.dev/api/bootstrap \
   -H "content-type: application/json" \
   -H "x-bootstrap-token: <你的BOOTSTRAP_TOKEN>" \
   -d '{"username":"admin","displayName":"管理员","password":"至少10位的强密码"}'
@@ -152,8 +152,8 @@ curl -X POST https://media-collab-workbench.<子域>.workers.dev/api/bootstrap \
 6. 校验构建产物
 
 **阶段 2：部署（deploy）** — 仅 push 到 main 时执行
-1. 创建 R2 桶 `media-collab-uploads`（已存在则忽略）
-2. 准备 D1 数据库 `media-collab-db`：若配置了机密变量 `D1_DATABASE_ID` 则直接用它，否则自动创建并按名称取回 `database_id` 写回本次流水线的 `wrangler.jsonc`
+1. 创建 R2 桶 `creatorhub-uploads`（已存在则忽略）
+2. 准备 D1 数据库 `creatorhub-db`：若配置了机密变量 `D1_DATABASE_ID` 则直接用它，否则自动创建并按名称取回 `database_id` 写回本次流水线的 `wrangler.jsonc`
 3. `wrangler d1 migrations apply --remote`：按文件名顺序执行 `migrations/` 下的全部迁移（`d1_migrations` 表跟踪，只执行未跑过的）
 4. 写入运行密钥 `BOOTSTRAP_TOKEN`（仓库里配了该 Secret 才执行）
 5. `wrangler deploy --config wrangler.jsonc` 正式部署，并捕获 Worker URL
@@ -172,7 +172,7 @@ curl -X POST https://media-collab-workbench.<子域>.workers.dev/api/bootstrap \
 | `CLOUDFLARE_API_TOKEN` | Cloudflare API Token，需授予 **Workers Scripts 编辑** + **D1 编辑** + **R2 编辑** 权限 | 是 |
 | `CLOUDFLARE_ACCOUNT_ID` | Cloudflare 账户 ID | 是 |
 | `BOOTSTRAP_TOKEN` | Worker 运行时密钥，用于 `/api/bootstrap` 创建首个管理员；不配则跳过（部署仍可进行，但需自行用 `wrangler secret put` 设置后才能引导） | 建议 |
-| `D1_DATABASE_ID` | 可选。提供则直接使用该 D1 uuid，跳过自动创建 `media-collab-db`；不提供则 CI 自动创建 | 否 |
+| `D1_DATABASE_ID` | 可选。提供则直接使用该 D1 uuid，跳过自动创建 `creatorhub-db`；不提供则 CI 自动创建 | 否 |
 | `ADMIN_USERNAME` | 可选。与 `BOOTSTRAP_TOKEN` + `ADMIN_PASSWORD` 同时配置后，部署完成自动调用 `/api/bootstrap` 创建管理员（仅空库生效，用完即失效） | 否 |
 | `ADMIN_PASSWORD` | 可选。初始管理员密码，至少 10 位 | 否 |
 
@@ -226,7 +226,7 @@ curl -X POST https://media-collab-workbench.<子域>.workers.dev/api/bootstrap \
 2. **上传文件（`public/uploads/` → R2）**
 
    ```bash
-   npx wrangler r2 object put media-collab-uploads/<对象键> --file <本地文件>
+   npx wrangler r2 object put creatorhub-uploads/<对象键> --file <本地文件>
    # 注意上传路径要与前端引用的 /uploads/... 对应
    ```
 

@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /**
- * 把本地 server.js 产生的 data/db.json 迁移到 Cloudflare D1（media-collab-db）
+ * 把本地 server.js 产生的 data/db.json 迁移到 Cloudflare D1（creatorhub-db）
  *
  * 用法:
- *   node scripts/migrate-to-d1.mjs [--file data/db.json] [--db media-collab-db] \
+ *   node scripts/migrate-to-d1.mjs [--file data/db.json] [--db creatorhub-db] \
  *        [--config wrangler.jsonc] [--password <临时密码>] [--apply]
  *
  * 说明:
@@ -35,7 +35,7 @@ for (let i = 2; i < process.argv.length; i++) {
   }
 }
 const file = args.get('file') || resolve(root, 'data/db.json');
-const dbName = args.get('db') || 'media-collab-db';
+const dbName = args.get('db') || 'creatorhub-db';
 const config = args.get('config') || resolve(root, 'wrangler.jsonc');
 const apply = args.has('apply');
 const tmpPassword = args.get('password') || process.env.MIGRATE_PASSWORD || '';

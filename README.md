@@ -1,10 +1,10 @@
-# 自媒体内容协作工作台
+# CreatorHub
 
-> 选题进度跟踪 + 作品验收结算一体化后台，适用于小型自媒体团队协作
+> Creator business workspace：选题进度跟踪 + 作品验收结算一体化后台，适用于创作者团队协作
 
 ## 项目简介
 
-这是一个面向小型自媒体团队的**内容协作管理平台**，覆盖从选题发布、认领接单、文案/视频制作、审核验收、流量回收到结算付款的全流程。支持本地零依赖部署（开箱即跑）和 Cloudflare Workers 云端部署两种模式。
+CreatorHub 是一个面向创作者团队的 **Creator business workspace**，覆盖从选题发布、认领接单、文案/视频制作、审核验收、流量回收到结算付款的全流程。支持本地零依赖部署（开箱即跑）和 Cloudflare Workers 云端部署两种模式。
 
 - **技术栈**: 纯 Node.js 内置模块（本地零依赖后端） / Cloudflare Workers + D1 + R2（云端）
 - **前端**: React 19 + TypeScript + Vite + [@cloudflare/kumo](https://github.com/cloudflare/kumo) 组件库（`frontend/`，构建产物部署到 Workers Static Assets）；`public/` 为旧版原生 JS 前端（仅供本地 `server.js` 模式使用）
@@ -47,7 +47,7 @@
 ## 项目结构
 
 ```
-media-collab-workbench/
+creatorhub/
 ├── server.js               # 本地后端服务（零依赖）
 ├── worker.mjs               # Cloudflare Workers 后端（D1 + R2 模式）
 ├── frontend/                # 新版前端工程（React 19 + Vite + kumo）
@@ -108,18 +108,18 @@ BOOTSTRAP_ADMIN_USERNAME=myadmin BOOTSTRAP_ADMIN_PASSWORD=your_strong_password n
 
 ### 模式 B: Cloudflare Workers 部署
 
-架构: Workers Static Assets 托管 `frontend/dist/`（React 构建产物） + D1 数据库（`media-collab-db`，关系型 SQLite，持久化全部业务数据）+ R2 存储上传文件。D1 通过 `wrangler.jsonc` 的 `d1_databases` 绑定注入，无需自建数据库连接串，也不依赖 Durable Object。
+架构: Workers Static Assets 托管 `frontend/dist/`（React 构建产物） + D1 数据库（`creatorhub-db`，关系型 SQLite，持久化全部业务数据）+ R2 存储上传文件。D1 通过 `wrangler.jsonc` 的 `d1_databases` 绑定注入，无需自建数据库连接串，也不依赖 Durable Object。
 
 ```bash
 # 1. 安装 wrangler
 npm install -D wrangler
 
 # 2. 创建 R2 bucket
-npx wrangler r2 bucket create media-collab-uploads
+npx wrangler r2 bucket create creatorhub-uploads
 
 # 3. 创建 D1 数据库并执行表结构迁移
-npx wrangler d1 create media-collab-db
-npx wrangler d1 execute media-collab-db --remote --file=./migrations/0001_init.sql
+npx wrangler d1 create creatorhub-db
+npx wrangler d1 execute creatorhub-db --remote --file=./migrations/0001_init.sql
 
 # 4. 设置 secret（首次创建管理员用）
 npx wrangler secret put BOOTSTRAP_TOKEN

@@ -1,7 +1,7 @@
 @echo off
 chcp 65001 >nul
 echo ========================================
-echo   自媒体协作工作台 启动中...
+echo   CreatorHub 启动中...
 echo   浏览器访问： http://localhost:3000
 echo   局域网访问： http://^<本机IP^>:3000
 echo   首次启动需初始化账号（默认不会自动创建）：
