@@ -59,29 +59,60 @@ jobs:
       - name: Create R2 bucket
         run: npx wrangler r2 bucket create "$R2_BUCKET" || true
 
-      - name: Prepare D1 database and inject database_id
+      - name: Validate Cloudflare credentials
         run: |
           set -euo pipefail
-          if [ -n "${D1_DATABASE_ID:-}" ]; then
-            DB_ID="$D1_DATABASE_ID"
-            echo "使用 Secret D1_DATABASE_ID"
-          else
-            npx wrangler d1 create "$D1_NAME" || true
-            DB_ID=$(npx wrangler d1 list --json | node -e '
-              const fs = require("fs");
-              const data = JSON.parse(fs.readFileSync(0, "utf8"));
-              const list = Array.isArray(data) ? data : (data.result || data.databases || []);
-              const name = process.env.D1_NAME || "creatorhub-db";
-              const row = list.find(x => x.name === name || x.database_name === name);
-              if (!row) { process.stderr.write("D1 list 中未找到 " + name + "\n"); process.exit(1); }
-              process.stdout.write(row.uuid || row.id || "");
-            ')
-          fi
-          if [ -z "$DB_ID" ] || [ "$DB_ID" = "null" ]; then
-            echo "::error::未能解析 D1 database_id"
+          if [ -z "${CLOUDFLARE_ACCOUNT_ID:-}" ]; then
+            echo "::error::Cloudflare account ID is missing. Please set CLOUDFLARE_ACCOUNT_ID secret."
             exit 1
           fi
-          echo "D1 database_id = $DB_ID"
+          if [ -z "${CLOUDFLARE_API_TOKEN:-}" ]; then
+            echo "::error::Cloudflare API token is missing. Please set CLOUDFLARE_API_TOKEN secret."
+            exit 1
+          fi
+          if [ -z "${D1_DATABASE_ID:-}" ]; then
+            echo "::error::D1 database ID is missing. Please set D1_DATABASE_ID secret."
+            exit 1
+          fi
+          if [ -z "${D1_NAME:-}" ]; then
+            echo "::error::D1 database name is missing."
+            exit 1
+          fi
+
+      - name: Validate D1 database exists
+        run: |
+          set -euo pipefail
+          echo "Listing D1 databases in account ${CLOUDFLARE_ACCOUNT_ID}..."
+          D1_LIST=$(npx wrangler d1 list --json)
+          echo "$D1_LIST"
+          echo "$D1_LIST" | node -e '
+            const fs = require("fs");
+            const data = JSON.parse(fs.readFileSync(0, "utf8"));
+            const list = Array.isArray(data) ? data : (data.result || data.databases || []);
+            const expectedId = process.env.D1_DATABASE_ID;
+            const expectedName = process.env.D1_NAME;
+            const matchById = list.find(x => (x.uuid || x.id) === expectedId);
+            const matchByName = list.find(x => x.name === expectedName || x.database_name === expectedName);
+            if (!matchById) {
+              process.stderr.write("D1 database not found. Please check D1_DATABASE_ID and Cloudflare account.\n");
+              process.stderr.write("Expected ID: " + expectedId + "\n");
+              process.exit(1);
+            }
+            if (!matchByName) {
+              process.stderr.write("D1 database name does not match any database in the account.\n");
+              process.exit(1);
+            }
+            if ((matchByName.uuid || matchByName.id) !== expectedId) {
+              process.stderr.write("D1_DATABASE_ID and D1_NAME do not point to the same database.\n");
+              process.exit(1);
+            }
+            process.stdout.write("D1 database validated: " + matchByName.name + " (" + (matchByName.uuid || matchByName.id) + ")\n");
+          '
+
+      - name: Inject D1 database_id into wrangler.jsonc
+        run: |
+          set -euo pipefail
+          DB_ID="$D1_DATABASE_ID"
           node -e '
             const fs = require("fs");
             const id = process.argv[1];
@@ -96,7 +127,7 @@ jobs:
               s = s.replace(/("database_id"\s*:\s*")[^"]*(")/, "$1" + id + "$2");
             }
             fs.writeFileSync("wrangler.jsonc", s);
-            console.log("已写入 wrangler.jsonc database_id");
+            console.log("已写入 wrangler.jsonc database_id: " + id);
           ' "$DB_ID"
 
       - name: Apply D1 migrations
