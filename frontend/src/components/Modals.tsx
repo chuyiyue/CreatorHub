@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
-import { Button, Input, InputArea, Select } from '@cloudflare/kumo';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { SimpleSelect as Select } from '@/components/ui/simple-select';
 import { useApp } from '../app-context';
 import {
   authApi,
@@ -141,7 +144,7 @@ function TopicFormBase({
       </div>
       <div className="field">
         <label>选题简介</label>
-        <InputArea value={s.intro} onChange={(e) => setS({ ...s, intro: e.target.value })} />
+        <Textarea value={s.intro} onChange={(e) => setS({ ...s, intro: e.target.value })} />
       </div>
       <div className="field">
         <label>话题系列（用 # 分隔，如 #综艺 #泛生活）</label>
@@ -149,11 +152,11 @@ function TopicFormBase({
       </div>
       <div className="field">
         <label>参考链接（每行一个，自动校验）</label>
-        <InputArea value={s.refs} onChange={(e) => setS({ ...s, refs: e.target.value })} placeholder="https://..." />
+        <Textarea value={s.refs} onChange={(e) => setS({ ...s, refs: e.target.value })} placeholder="https://..." />
       </div>
       <div className="field">
         <label>文案内容</label>
-        <InputArea value={s.copy} onChange={(e) => setS({ ...s, copy: e.target.value })} placeholder="可直接粘贴文案" />
+        <Textarea value={s.copy} onChange={(e) => setS({ ...s, copy: e.target.value })} placeholder="可直接粘贴文案" />
       </div>
       <div className="field">
         <label>图片 / 视频外链</label>
@@ -220,7 +223,7 @@ function TopicFormBase({
       </div>
       <div className="modal-actions">
         <Button onClick={onClose}>取消</Button>
-        <Button variant="primary" onClick={submit}>
+        <Button variant="default" onClick={submit}>
           {submitLabel}
         </Button>
       </div>
@@ -353,7 +356,7 @@ function ReviewModal({ id, onClose }: { id: number; onClose: () => void }) {
         <Button variant="destructive" onClick={reject}>
           驳回返修
         </Button>
-        <Button variant="primary" onClick={approve}>
+        <Button variant="default" onClick={approve}>
           通过审核
         </Button>
       </div>
@@ -461,7 +464,7 @@ function SettleModal({ id, onClose }: { id: number; onClose: () => void }) {
       </div>
       <div className="modal-actions">
         <Button onClick={() => submit('save')}>仅保存</Button>
-        <Button variant="primary" onClick={() => submit('pay')}>
+        <Button variant="default" onClick={() => submit('pay')}>
           确认结款
         </Button>
       </div>
@@ -655,7 +658,7 @@ function TrafficModal({ id, onClose }: { id: number; onClose: () => void }) {
       </Button>
       <div className="modal-actions">
         <Button onClick={onClose}>取消</Button>
-        <Button variant="primary" onClick={save}>保存填报</Button>
+        <Button variant="default" onClick={save}>保存填报</Button>
       </div>
     </Modal>
   );
@@ -689,7 +692,7 @@ function BoardEdit({ onClose }: { onClose: () => void }) {
     <Modal title="编辑公告栏" onClose={onClose}>
       <div className="field">
         <label>公告文字（选填）</label>
-        <InputArea value={notice} onChange={(e) => setNotice(e.target.value)} placeholder="例如：本周重点选题方向…" />
+        <Textarea value={notice} onChange={(e) => setNotice(e.target.value)} placeholder="例如：本周重点选题方向…" />
       </div>
       <div className="field">
         <label>参考视频栏（仅管理员可改）</label>
@@ -710,7 +713,7 @@ function BoardEdit({ onClose }: { onClose: () => void }) {
       <div className="modal-actions">
         <Button onClick={onClose}>取消</Button>
         <Button
-          variant="primary"
+          variant="default"
           onClick={async () => {
             try {
               await boardApi.update(notice, videos);
@@ -755,10 +758,10 @@ function Tutorial({ onClose }: { onClose: () => void }) {
         <div className="tut-actions">
           <Button onClick={() => setI((x) => Math.max(0, x - 1))} disabled={i === 0}>上一步</Button>
           {i < TUTORIAL.length - 1 ? (
-            <Button variant="primary" onClick={() => setI((x) => x + 1)}>下一步</Button>
+            <Button variant="default" onClick={() => setI((x) => x + 1)}>下一步</Button>
           ) : (
             <Button
-              variant="primary"
+              variant="default"
               onClick={async () => {
                 try {
                   await authApi.tutorialDone();

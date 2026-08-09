@@ -1,6 +1,9 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
-import { Button, Input, Tabs } from '@cloudflare/kumo';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { useApp } from '../app-context';
 import { authApi } from '../api';
 import { brand } from '../config/brand';
@@ -45,48 +48,82 @@ export function Login() {
           <h1>{brand.name}</h1>
           <p>{brand.description} · 选题进度跟踪 · 作品验收结算一体化后台</p>
         </div>
-        <Tabs
-          variant="segmented"
-          tabs={[
-            { value: 'login', label: '登录' },
-            { value: 'register', label: '注册成员' },
-          ]}
-          selectedValue={tab}
-          onValueChange={(v) => setTab(v as 'login' | 'register')}
-        />
-        <form className="login-form" onSubmit={submit}>
-          <Input
-            label="用户名"
-            placeholder="用户名"
-            autoComplete="username"
-            value={username}
-            onChange={(e) => setUsername(e.target.value)}
-          />
-          {tab === 'register' && (
-            <Input
-              label="昵称（可选）"
-              placeholder="昵称"
-              value={displayName}
-              onChange={(e) => setDisplayName(e.target.value)}
-            />
-          )}
-          <Input
-            label="密码"
-            type="password"
-            placeholder="密码"
-            autoComplete={tab === 'login' ? 'current-password' : 'new-password'}
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-          />
-          <Button variant="primary" loading={busy} onClick={() => submit()}>
-            {tab === 'login' ? '登 录' : '注 册'}
-          </Button>
-          {tab === 'register' && (
-            <div className="hint">
-              注册后身份为「普通成员」，可发布/认领选题、提交作品
-            </div>
-          )}
-        </form>
+        <Tabs value={tab} onValueChange={(v) => setTab(v as 'login' | 'register')}>
+          <TabsList className="grid w-full grid-cols-2">
+            <TabsTrigger value="login">登录</TabsTrigger>
+            <TabsTrigger value="register">注册成员</TabsTrigger>
+          </TabsList>
+          <form className="login-form" onSubmit={submit}>
+            <TabsContent value="login" asChild>
+              <div className="space-y-3">
+                <div>
+                  <Label htmlFor="login-username">用户名</Label>
+                  <Input
+                    id="login-username"
+                    placeholder="用户名"
+                    autoComplete="username"
+                    value={username}
+                    onChange={(e) => setUsername(e.target.value)}
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="login-password">密码</Label>
+                  <Input
+                    id="login-password"
+                    type="password"
+                    placeholder="密码"
+                    autoComplete="current-password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                  />
+                </div>
+                <Button loading={busy} onClick={() => submit()} type="button">
+                  登 录
+                </Button>
+              </div>
+            </TabsContent>
+            <TabsContent value="register" asChild>
+              <div className="space-y-3">
+                <div>
+                  <Label htmlFor="register-username">用户名</Label>
+                  <Input
+                    id="register-username"
+                    placeholder="用户名"
+                    autoComplete="username"
+                    value={username}
+                    onChange={(e) => setUsername(e.target.value)}
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="register-displayName">昵称（可选）</Label>
+                  <Input
+                    id="register-displayName"
+                    placeholder="昵称"
+                    value={displayName}
+                    onChange={(e) => setDisplayName(e.target.value)}
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="register-password">密码</Label>
+                  <Input
+                    id="register-password"
+                    type="password"
+                    placeholder="密码"
+                    autoComplete="new-password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                  />
+                </div>
+                <Button loading={busy} onClick={() => submit()} type="button">
+                  注 册
+                </Button>
+                <div className="hint">
+                  注册后身份为「普通成员」，可发布/认领选题、提交作品
+                </div>
+              </div>
+            </TabsContent>
+          </form>
+        </Tabs>
       </div>
     </div>
   );

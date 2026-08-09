@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Button } from '@cloudflare/kumo';
+import { Button } from '@/components/ui/button';
 import { useApp } from '../app-context';
 import { topicApi } from '../api';
 import type { Topic } from '../types';
@@ -66,7 +66,7 @@ export function Traffic() {
         )}
         {canEdit ? (
           <Button
-            variant="primary"
+            variant="default"
             size="sm"
             style={{ marginTop: 8 }}
             onClick={() => openModal({ type: 'traffic', id: t.id })}

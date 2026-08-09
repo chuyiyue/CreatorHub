@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Button } from '@cloudflare/kumo';
+import { Button } from '@/components/ui/button';
 import { useApp } from '../app-context';
 import { exportBills, settleApi, topicApi } from '../api';
 import type { Topic, WeeklySettlement } from '../types';
@@ -78,7 +78,7 @@ export function Review() {
         <>
           <div className="sub-head" style={{ marginTop: 28 }}>
             <h3 style={{ margin: 0 }}>结算管理</h3>
-            <Button variant="primary" size="sm" onClick={weekSettle}>
+            <Button variant="default" size="sm" onClick={weekSettle}>
               🗓️ 周结算（{pendingSettle.length} 笔 · {fmtMoney(pendingTotal)}）
             </Button>
             <Button size="sm" onClick={() => { exportBills(); toast('账单导出已开始'); }}>

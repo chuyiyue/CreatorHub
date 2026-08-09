@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
-import { Button, Input, Table } from '@cloudflare/kumo';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from '@/components/ui/table';
 import { useApp } from '../app-context';
 import { userApi } from '../api';
 import type { User } from '../types';
@@ -59,28 +61,28 @@ export function AdminUsers() {
       <div className="toolbar">
         <h3 style={{ margin: 0 }}>成员管理</h3>
         <div className="spacer" />
-        <Button variant="primary" size="sm" onClick={() => setCreateOpen(true)}>
+        <Button variant="default" size="sm" onClick={() => setCreateOpen(true)}>
           ＋ 新建成员
         </Button>
       </div>
       <Table>
-        <Table.Header>
-          <Table.Row>
-            <Table.Head>昵称</Table.Head>
-            <Table.Head>用户名</Table.Head>
-            <Table.Head>角色</Table.Head>
-            <Table.Head>接单上限</Table.Head>
-            <Table.Head>操作</Table.Head>
-          </Table.Row>
-        </Table.Header>
-        <Table.Body>
+        <TableHeader>
+          <TableRow>
+            <TableHead>昵称</TableHead>
+            <TableHead>用户名</TableHead>
+            <TableHead>角色</TableHead>
+            <TableHead>接单上限</TableHead>
+            <TableHead>操作</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
           {users.map((u) => (
-            <Table.Row key={u.id}>
-              <Table.Cell>{u.displayName}</Table.Cell>
-              <Table.Cell>{u.username}</Table.Cell>
-              <Table.Cell>{u.role === 'admin' ? '管理员' : '成员'}</Table.Cell>
-              <Table.Cell>{u.maxClaims}</Table.Cell>
-              <Table.Cell>
+            <TableRow key={u.id}>
+              <TableCell>{u.displayName}</TableCell>
+              <TableCell>{u.username}</TableCell>
+              <TableCell>{u.role === 'admin' ? '管理员' : '成员'}</TableCell>
+              <TableCell>{u.maxClaims}</TableCell>
+              <TableCell>
                 {u.role === 'member' ? (
                   <Button size="sm" onClick={() => setEdit({ id: u.id, max: u.maxClaims })}>
                     改上限
@@ -88,10 +90,10 @@ export function AdminUsers() {
                 ) : (
                   '—'
                 )}
-              </Table.Cell>
-            </Table.Row>
+              </TableCell>
+            </TableRow>
           ))}
-        </Table.Body>
+        </TableBody>
       </Table>
 
       {createOpen && (
@@ -140,7 +142,7 @@ function CreateUserModal({
       <div className="modal-actions">
         <Button onClick={onClose}>取消</Button>
         <Button
-          variant="primary"
+          variant="default"
           onClick={() =>
             onSubmit({
               username,
@@ -175,7 +177,7 @@ function EditMaxModal({
       </div>
       <div className="modal-actions">
         <Button onClick={onClose}>取消</Button>
-        <Button variant="primary" onClick={() => onSubmit(Math.max(1, parseInt(v, 10) || init))}>
+        <Button variant="default" onClick={() => onSubmit(Math.max(1, parseInt(v, 10) || init))}>
           保存
         </Button>
       </div>

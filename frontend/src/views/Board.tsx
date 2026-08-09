@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import type { KeyboardEvent } from 'react';
-import { Button, Input, Select } from '@cloudflare/kumo';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { SimpleSelect as Select } from '@/components/ui/simple-select';
 import { useApp } from '../app-context';
 import type { ViewId } from '../app-context';
 import { boardApi, topicApi } from '../api';
@@ -220,7 +222,7 @@ export function Board() {
         <div className="spacer" />
         <Button
           size="sm"
-          variant={favOnly ? 'primary' : 'secondary'}
+          variant={favOnly ? 'default' : 'secondary'}
           onClick={() => setFavOnly((f) => !f)}
         >
           ★ 我的收藏

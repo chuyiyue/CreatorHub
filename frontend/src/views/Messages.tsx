@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Button, Tabs } from '@cloudflare/kumo';
+import { Button } from '@/components/ui/button';
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useApp } from '../app-context';
 import { messageApi } from '../api';
 import type { Message, MessageType } from '../types';
@@ -140,15 +141,12 @@ export function Messages() {
 
   return (
     <div>
-      <Tabs
-        variant="segmented"
-        tabs={[
-          { value: 'inbox', label: '收件箱' },
-          { value: 'recycle', label: '回收站' },
-        ]}
-        selectedValue={tab}
-        onValueChange={(v) => setTab(v as 'inbox' | 'recycle')}
-      />
+      <Tabs value={tab} onValueChange={(v) => setTab(v as 'inbox' | 'recycle')}>
+        <TabsList>
+          <TabsTrigger value="inbox">收件箱</TabsTrigger>
+          <TabsTrigger value="recycle">回收站</TabsTrigger>
+        </TabsList>
+      </Tabs>
       <div style={{ marginTop: 16 }}>
         {tab === 'inbox' ? (
           <>

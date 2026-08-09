@@ -1,4 +1,5 @@
-import { Badge, Loader } from '@cloudflare/kumo';
+import { Badge } from '@/components/ui/badge';
+import { Spinner } from '@/components/ui/spinner';
 import { STAGE_LABELS, stageOrder, fmtTime, fmtMoney } from '../api';
 import type { Topic, TopicStatus } from '../types';
 import type { MouseEvent } from 'react';
@@ -56,7 +57,7 @@ export function StageBar({ t }: { t: Topic }) {
 export function Loading({ label = '加载中…' }: { label?: string }) {
   return (
     <div className="loading">
-      <Loader />
+      <Spinner />
       <div style={{ marginTop: 10 }}>{label}</div>
     </div>
   );

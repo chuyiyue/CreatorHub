@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import type { KeyboardEvent } from 'react';
-import { Button, Input, Select } from '@cloudflare/kumo';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { SimpleSelect as Select } from '@/components/ui/simple-select';
 import { useApp } from '../app-context';
 import { seriesApi, topicApi, type TopicQuery } from '../api';
 import type { SeriesItem, Topic } from '../types';
@@ -81,7 +83,7 @@ export function Market() {
           }}
         />
         <div className="spacer" />
-        <Button variant="primary" onClick={() => openModal({ type: 'create' })}>
+        <Button variant="default" onClick={() => openModal({ type: 'create' })}>
           ＋ 发布选题
         </Button>
       </div>

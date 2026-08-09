@@ -1,22 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
 /* =====================================================================
-   CreatorHub — 应用样式（配合 @cloudflare/kumo 组件）
+   CreatorHub — 应用样式（基于 Tailwind CSS + shadcn/ui）
    类名体系与 src/ 下组件实际使用一致
    ===================================================================== */
-:root {
-  --bg: #f6f7f9;
-  --panel: #ffffff;
-  --line: #e5e7eb;
-  --ink: #1f2328;
-  --ink2: #57606a;
-  --muted: #8a94a0;
-  --brand: #f6821f;
-  --brand-2: #fbad41;
-  --brand-soft: #fff3e6;
-  --brand-ink: #c2570a;
-  --blue: #0051c3;
-  --green: #0e8345;
-  --red: #b91c1c;
-  --radius: 12px;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 240 10% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 3.9%;
+    --primary: 24 94.5% 53.1%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 240 4.8% 95.9%;
+    --secondary-foreground: 240 5.9% 10%;
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 240 3.8% 46.1%;
+    --accent: 240 4.8% 95.9%;
+    --accent-foreground: 240 5.9% 10%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 5.9% 90%;
+    --input: 240 5.9% 90%;
+    --ring: 24 94.5% 53.1%;
+    --radius: 0.5rem;
+
+    --bg: #f6f7f9;
+    --panel: #ffffff;
+    --line: #e5e7eb;
+    --ink: #1f2328;
+    --ink2: #57606a;
+    --muted: #8a94a0;
+    --brand: #f6821f;
+    --brand-2: #fbad41;
+    --brand-soft: #fff3e6;
+    --brand-ink: #c2570a;
+    --blue: #0051c3;
+    --green: #0e8345;
+    --red: #b91c1c;
+  }
+
+  .dark {
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 240 10% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 240 10% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 24 94.5% 53.1%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 240 3.7% 15.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 240 3.7% 15.9%;
+    --muted-foreground: 240 5% 64.9%;
+    --accent: 240 3.7% 15.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 3.7% 15.9%;
+    --input: 240 3.7% 15.9%;
+    --ring: 24 94.5% 53.1%;
+
+    --bg: #0f1115;
+    --panel: #18181b;
+    --line: #27272a;
+    --ink: #f4f4f5;
+    --ink2: #a1a1aa;
+    --muted: #71717a;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
 }
 
 * { box-sizing: border-box; }

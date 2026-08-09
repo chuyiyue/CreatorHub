@@ -1,4 +1,4 @@
-import { Button } from '@cloudflare/kumo';
+import { Button } from '@/components/ui/button';
 import type { Topic } from '../types';
 import { FavStar, PriceTag, SettleTag, StageBar, StatusTag, fmtTime } from './common';
 import { useApp } from '../app-context';
@@ -69,7 +69,7 @@ export function ReviewCard({ t, onOpen }: { t: Topic; onOpen: () => void }) {
         <span className="meta">认领人：{t.claimerName || '—'}</span>
       </div>
       <div className="actions">
-        <Button variant="primary" size="sm" onClick={(e) => { e.stopPropagation(); onOpen(); }}>
+        <Button variant="default" size="sm" onClick={(e) => { e.stopPropagation(); onOpen(); }}>
           审核（看文案/视频）
         </Button>
       </div>
@@ -110,7 +110,7 @@ export function RecycleCard({
         <span className="meta">发布者：<b>{t.authorName || '—'}</b></span>
       </div>
       <div className="recycle-actions">
-        <Button variant="primary" size="sm" onClick={(e) => { e.stopPropagation(); onRestore(); }}>
+        <Button variant="default" size="sm" onClick={(e) => { e.stopPropagation(); onRestore(); }}>
           恢复选题
         </Button>
         {me?.role === 'admin' && (

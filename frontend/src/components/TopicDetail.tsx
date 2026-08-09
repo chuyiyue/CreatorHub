@@ -1,6 +1,10 @@
 import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
-import { Badge, Button, Input, InputArea, Select } from '@cloudflare/kumo';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { SimpleSelect as Select } from '@/components/ui/simple-select';
 import { useApp } from '../app-context';
 import { topicApi, uploadApi } from '../api';
 import type { TopicDetail as TopicDetailT, Topic, WorkType } from '../types';
@@ -95,7 +99,7 @@ export function TopicDetail({ id, onClose }: { id: number; onClose: () => void }
     );
     if (isAdmin || isAuthor)
       actions.push(
-        <Button key="restore" variant="primary" onClick={() => act(() => topicApi.restore(id), '已恢复')}>
+        <Button key="restore" variant="default" onClick={() => act(() => topicApi.restore(id), '已恢复')}>
           恢复选题
         </Button>
       );
@@ -110,20 +114,20 @@ export function TopicDetail({ id, onClose }: { id: number; onClose: () => void }
       );
   } else {
     if (t.status === 'pending' && !isAuthor && !isAdmin)
-      actions.push(<Button key="claim" variant="primary" onClick={() => setClaimOpen(true)}>认领选题</Button>);
+      actions.push(<Button key="claim" variant="default" onClick={() => setClaimOpen(true)}>认领选题</Button>);
     if (t.status === 'pending' && isAdmin)
-      actions.push(<Button key="claim" variant="primary" onClick={() => setClaimOpen(true)}>代成员认领</Button>);
+      actions.push(<Button key="claim" variant="default" onClick={() => setClaimOpen(true)}>代成员认领</Button>);
     if (isClaimer && t.status === 'in_progress') {
       if (t.stage === 'confirm')
         actions.push(<Button key="stage" onClick={() => act(() => topicApi.stage(id), '已开始制作（进入文案）')}>开始制作（进入文案）</Button>);
       if (t.stage === 'copywriting') {
-        actions.push(<Button key="sc" variant="primary" onClick={() => setCopyOpen(true)}>提交文案审核</Button>);
+        actions.push(<Button key="sc" variant="default" onClick={() => setCopyOpen(true)}>提交文案审核</Button>);
         actions.push(<Button key="mat" onClick={() => material()}>留存素材</Button>);
         actions.push(<Button key="dl" onClick={() => setDeadline()}>设置截止时间</Button>);
         actions.push(<Button key="ab" variant="destructive" onClick={() => abandon()}>申请弃单</Button>);
       }
       if (t.stage === 'video') {
-        actions.push(<Button key="sv" variant="primary" onClick={() => setVideoOpen(true)}>提交视频审核</Button>);
+        actions.push(<Button key="sv" variant="default" onClick={() => setVideoOpen(true)}>提交视频审核</Button>);
         actions.push(<Button key="mat" onClick={() => material()}>留存素材</Button>);
         actions.push(<Button key="dl" onClick={() => setDeadline()}>设置截止时间</Button>);
         actions.push(<Button key="ab" variant="destructive" onClick={() => abandon()}>申请弃单</Button>);
@@ -316,13 +320,13 @@ export function TopicDetail({ id, onClose }: { id: number; onClose: () => void }
           )}
         </div>
         <div className="repeat-row" style={{ marginTop: 10 }}>
-          <InputArea
+          <Textarea
             placeholder="输入评论…"
             value={comment}
             onChange={(e) => setComment(e.target.value)}
             style={{ minHeight: 60 }}
           />
-          <Button variant="primary" size="sm" onClick={sendComment}>发送</Button>
+          <Button variant="default" size="sm" onClick={sendComment}>发送</Button>
         </div>
       </div>
 
@@ -366,7 +370,7 @@ function ClaimModal({ id, preset, onClose, onDone }: { id: number; preset: strin
       <div className="modal-actions">
         <Button onClick={onClose}>取消</Button>
         <Button
-          variant="primary"
+          variant="default"
           onClick={async () => {
             try {
               await topicApi.claim(id, wt as WorkType);
@@ -395,12 +399,12 @@ function SubmitCopyModal({ id, initial, onClose, onDone }: { id: number; initial
       <p style={{ color: 'var(--ink-2)', marginTop: 0 }}>请确认 / 补全文案内容，提交后由管理员审核：</p>
       <div className="field">
         <label>文案内容（可复制 / 编辑）</label>
-        <InputArea value={copy} onChange={(e) => setCopy(e.target.value)} style={{ minHeight: 220, fontSize: 13 }} />
+        <Textarea value={copy} onChange={(e) => setCopy(e.target.value)} style={{ minHeight: 220, fontSize: 13 }} />
       </div>
       <div className="modal-actions">
         <Button onClick={onClose}>取消</Button>
         <Button
-          variant="primary"
+          variant="default"
           onClick={async () => {
             try {
               await topicApi.submitCopy(id, copy);
@@ -485,7 +489,7 @@ function SubmitVideoModal({
       <div className="modal-actions">
         <Button onClick={onClose}>取消</Button>
         <Button
-          variant="primary"
+          variant="default"
           disabled={busy}
           onClick={async () => {
             try {

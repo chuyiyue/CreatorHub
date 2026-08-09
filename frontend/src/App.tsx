@@ -1,17 +1,17 @@
 import {
   Bell,
   BookOpen,
-  ChartBar,
-  ChartLineUp,
+  BarChart3,
+  TrendingUp,
   CheckCircle,
-  ClipboardText,
+  ClipboardList,
   FolderOpen,
-  ListBullets,
-  Trash,
+  List,
+  Trash2,
   Users,
-  type Icon,
-} from '@phosphor-icons/react';
-import { Button } from '@cloudflare/kumo';
+  type LucideIcon,
+} from 'lucide-react';
+import { Button } from '@/components/ui/button';
 import { AppProvider, useApp, type ViewId } from './app-context';
 import { brand } from './config/brand';
 import { Login } from './views/Login';
@@ -40,17 +40,17 @@ const TITLES: Record<ViewId, string> = {
 
 interface NavItem {
   id: ViewId;
-  ico: Icon;
+  ico: LucideIcon;
   txt: string;
 }
 
-function buildNav(role: string): { label: string; admin?: boolean; items: NavItem[] }[] {
+function buildNav(): { label: string; admin?: boolean; items: NavItem[] }[] {
   return [
     {
       label: '工作台',
       items: [
-        { id: 'board', ico: ClipboardText, txt: '公告看板' },
-        { id: 'market', ico: ListBullets, txt: '选题接单' },
+        { id: 'board', ico: ClipboardList, txt: '公告看板' },
+        { id: 'market', ico: List, txt: '选题接单' },
         { id: 'mine', ico: FolderOpen, txt: '我的' },
       ],
     },
@@ -65,9 +65,9 @@ function buildNav(role: string): { label: string; admin?: boolean; items: NavIte
     {
       label: '数据 · 资源',
       items: [
-        { id: 'traffic', ico: ChartLineUp, txt: '视频流量' },
-        { id: 'stats', ico: ChartBar, txt: '数据统计' },
-        { id: 'recycle', ico: Trash, txt: '回收站' },
+        { id: 'traffic', ico: TrendingUp, txt: '视频流量' },
+        { id: 'stats', ico: BarChart3, txt: '数据统计' },
+        { id: 'recycle', ico: Trash2, txt: '回收站' },
       ],
     },
     {
@@ -81,7 +81,7 @@ function Shell() {
   const { me, view, navigate, pending, openModal, logout, toasts } = useApp();
   if (!me) return <Login />;
 
-  const navGroups = buildNav(me.role).filter((g) => !g.admin || me.role === 'admin');
+  const navGroups = buildNav().filter((g) => !g.admin || me.role === 'admin');
 
   const badge = (id: ViewId): number | null => {
     if (!pending) return null;

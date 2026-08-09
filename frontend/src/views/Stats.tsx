@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Table } from '@cloudflare/kumo';
+import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from '@/components/ui/table';
 import { useApp } from '../app-context';
 import { statsApi } from '../api';
 import type { StatsAdmin, StatsMe } from '../types';
@@ -65,26 +65,26 @@ export function Stats() {
           </div>
           <h4 style={{ margin: '18px 0 10px' }}>成员接单完工榜</h4>
           <Table>
-            <Table.Header>
-              <Table.Row>
-                <Table.Head>成员</Table.Head>
-                <Table.Head>接单上限</Table.Head>
-                <Table.Head>认领数</Table.Head>
-                <Table.Head>完结数</Table.Head>
-                <Table.Head>已结算稿酬</Table.Head>
-              </Table.Row>
-            </Table.Header>
-            <Table.Body>
+            <TableHeader>
+              <TableRow>
+                <TableHead>成员</TableHead>
+                <TableHead>接单上限</TableHead>
+                <TableHead>认领数</TableHead>
+                <TableHead>完结数</TableHead>
+                <TableHead>已结算稿酬</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
               {admin.perMember.map((m) => (
-                <Table.Row key={m.id}>
-                  <Table.Cell>{m.name}</Table.Cell>
-                  <Table.Cell>{m.maxClaims}</Table.Cell>
-                  <Table.Cell>{m.claimed}</Table.Cell>
-                  <Table.Cell>{m.finished}</Table.Cell>
-                  <Table.Cell>{fmtMoney(m.settledAmount)}</Table.Cell>
-                </Table.Row>
+                <TableRow key={m.id}>
+                  <TableCell>{m.name}</TableCell>
+                  <TableCell>{m.maxClaims}</TableCell>
+                  <TableCell>{m.claimed}</TableCell>
+                  <TableCell>{m.finished}</TableCell>
+                  <TableCell>{fmtMoney(m.settledAmount)}</TableCell>
+                </TableRow>
               ))}
-            </Table.Body>
+            </TableBody>
           </Table>
         </>
       )}

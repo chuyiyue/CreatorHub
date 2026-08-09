@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Tabs } from '@cloudflare/kumo';
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useApp } from '../app-context';
 import { topicApi } from '../api';
 import type { Topic } from '../types';
@@ -57,17 +57,14 @@ export function MyTopics() {
 
   return (
     <div>
-      <Tabs
-        variant="segmented"
-        tabs={[
-          { value: 'claim', label: '我认领的' },
-          { value: 'pub', label: '我发布的' },
-          { value: 'active', label: '进行中' },
-          { value: 'settle', label: '我的结算' },
-        ]}
-        selectedValue={tab}
-        onValueChange={(v) => setTab(v as Tab)}
-      />
+      <Tabs value={tab} onValueChange={(v) => setTab(v as Tab)}>
+        <TabsList>
+          <TabsTrigger value="claim">我认领的</TabsTrigger>
+          <TabsTrigger value="pub">我发布的</TabsTrigger>
+          <TabsTrigger value="active">进行中</TabsTrigger>
+          <TabsTrigger value="settle">我的结算</TabsTrigger>
+        </TabsList>
+      </Tabs>
       <div style={{ marginTop: 16 }}>
         {loading ? (
           <Loading />

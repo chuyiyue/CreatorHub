@@ -1,9 +1,15 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import path from 'path';
 
 // 本地开发时把 /api 与 /uploads 代理到 server.js（默认 3000）
 export default defineConfig({
   plugins: [react()],
+  resolve: {
+    alias: {
+      '@': path.resolve(__dirname, './src'),
+    },
+  },
   build: {
     outDir: 'dist', // frontend/dist —— 与 wrangler.jsonc 的 assets.directory 保持一致
     emptyOutDir: true,
@@ -12,8 +18,7 @@ export default defineConfig({
       output: {
         manualChunks: {
           echarts: ['echarts'],
-          vendor: ['react', 'react-dom'],
-          kumo: ['@cloudflare/kumo', '@phosphor-icons/react']
+          vendor: ['react', 'react-dom']
         }
       }
     }
